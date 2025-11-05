@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-M-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>мойкружок</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/framer-motion@10/dist/framer-motion.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg-color: #F2F2F7;
+        --card-bg-color: #ffffff;
+        --text-color-primary: #1f2937; /* gray-800 */
+        --text-color-secondary: #4b5563; /* gray-600 */
+        --border-color: rgba(229, 231, 235, 0.5); /* gray-200/50 */
+        --glow-color: rgba(129, 140, 248, 0.2);
+
+        /* Accent colors */
+        --accent-color: #6366f1; /* indigo-500 */
+        --accent-color-strong: #4f46e5; /* indigo-600 */
+        --accent-color-text: #ffffff;
+        --accent-bg-subtle: #e0e7ff; /* indigo-100 */
+        --accent-text-subtle: #4338ca; /* indigo-700 */
+        --accent-bg-very-subtle: #eef2ff; /* indigo-50 */
+        --accent-border-subtle: #c7d2fe; /* indigo-200 */
+        --accent-text-strong: #3730a3; /* indigo-800 */
+      }
+
+      html.dark {
+        --bg-color: #111827; /* gray-900 */
+        --card-bg-color: #1f2937; /* gray-800 */
+        --text-color-primary: #f9fafb; /* gray-50 */
+        --text-color-secondary: #d1d5db; /* gray-300 */
+        --border-color: rgba(55, 65, 81, 0.5); /* gray-700/50 */
+        --glow-color: rgba(79, 70, 229, 0.25);
+
+        /* Accent colors */
+        --accent-color: #818cf8; /* indigo-400 */
+        --accent-color-strong: #a5b4fc; /* indigo-300 */
+        --accent-color-text: #ffffff;
+        --accent-bg-subtle: rgba(99, 102, 241, 0.3); /* indigo-500/30 */
+        --accent-text-subtle: #c7d2fe; /* indigo-200 */
+        --accent-bg-very-subtle: rgba(67, 56, 202, 0.3); /* indigo-900/30 */
+        --accent-border-subtle: #4f46e5; /* indigo-600 */
+        --accent-text-strong: #a5b4fc; /* indigo-300 */
+      }
+      
+      html {
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none;  /* IE 10+ */
+      }
+      html::-webkit-scrollbar {
+        display: none; /* Safari and Chrome */
+      }
+
+      body {
+        font-family: 'Manrope', sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color-primary);
+        overflow-x: hidden;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      #root {
+        position: relative;
+        z-index: 1;
+      }
+
+      .background-glow {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .background-glow::before {
+        content: '';
+        position: absolute;
+        width: 800px;
+        height: 800px;
+        background-image: radial-gradient(circle, var(--glow-color) 0%, rgba(129, 140, 248, 0) 60%);
+        border-radius: 50%;
+        top: 10vh;
+        left: 50%;
+        animation: glow-move 25s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        will-change: transform;
+      }
+
+      @keyframes glow-move {
+        0% { transform: translate(-50%, -10%); }
+        50% { transform: translate(-30%, 10%) scale(1.2); }
+        100% { transform: translate(-50%, -10%); }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "framer-motion": "https://aistudiocdn.com/framer-motion@^12.23.22",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.22.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div class="background-glow"></div>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(registration => {
+              console.log('ServiceWorker registration successful with scope: ', registration.scope);
+            })
+            .catch(error => {
+              console.log('ServiceWorker registration failed: ', error);
+            });
+        });
+      }
+    </script>
+  </body>
+</html>
